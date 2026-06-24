@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Rizki Sefti Wandika</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0B0F19;
+            --text-color: #cbd5e1;
+            --text-title: #ffffff;
+            --card-color: rgba(30, 41, 59, 0.4);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-color: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.15);
+        }
+
+        .light-theme {
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --text-title: #0f172a;
+            --card-color: #ffffff;
+            --card-border: rgba(0, 0, 0, 0.06);
+            --accent-color: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0 0 100px 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 20px;
+            position: relative;
+        }
+
+        /* Efek Glow Latar Belakang yang Hidup */
+        .bg-glow {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulseGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.6; transform: translateX(-50%) scale(0.9); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Foto Profil Animasi Float */
+        .profile-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            animation: floatAnim 4s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--card-color);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes floatAnim {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            color: var(--text-title);
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin: 10px 0 5px;
+        }
+
+        .role-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--accent-glow);
+            color: var(--accent-color);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 10px 20px;
+            margin-bottom: 25px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        nav::-webkit-scrollbar { display: none; }
+
+        nav a {
+            white-space: nowrap;
+            background-color: var(--card-color);
+            color: var(--text-color);
+            padding: 10px 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav a:hover {
+            border-color: var(--accent-color);
+            color: var(--text-title);
+            transform: translateY(-2px);
+        }
+
+        section {
+            max-width: 550px;
+            margin: 0 auto 20px;
+            background-color: var(--card-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 24px;
+            border-radius: 24px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05);
+            transition: border 0.3s, transform 0.3s;
+        }
+
+        section:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-title);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        h2 i { color: var(--accent-color); }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .data-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.85rem;
+        }
+
+        .data-list li:last-child { border: none; }
+        .data-list span:first-child { color: var(--text-color); opacity: 0.7; }
+        .data-list span:last-child { font-weight: 600; color: var(--text-title); }
+
+        /* Project Cards Visual Style */
+        .project-item {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s;
+        }
+        
+        .light-theme .project-item { background: #f1f5f9; }
+
+        .project-item:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.01);
+        }
+
+        .project-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background-color: var(--accent-glow);
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .project-info h3 { margin: 0; font-size: 0.9rem; color: var(--text-title); }
+        .project-info p { margin: 4px 0 0; font-size: 0.75rem; color: var(--text-color); opacity: 0.8; }
+
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--card-color);
+            color: var(--text-title);
+            border: 1px solid var(--card-border);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Floating Action Button untuk WhatsApp */
+        .fab-contact {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 510px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            text-align: center;
+            padding: 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: bounceFAB 2s infinite;
+        }
+
+        @keyframes bounceFAB {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-6px); }
+        }
+
+        .fab-contact:active { transform: translateX(-50%) scale(0.98); }
+
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-color);
+            opacity: 0.5;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+  <button class="dark-mode-toggle" onclick="toggleMode()" id="themeBtn">
+      <i class="fa-solid fa-moon"></i>
+  </button>
+
+  <header>
+    <div class="bg-glow"></div>
+    <div class="profile-container">
+        <!-- Menggunakan file gambar milikmu -->
+        <img src="1782280452474.jpg" alt="Rizki Sefti Wandika" class="profile-img">
+    </div>
+    <h1>Rizki Sefti Wandika</h1>
+    <div class="role-tag">
+        <i class="fa-solid fa-code"></i> Software Engineering (RPL)
+    </div>
+  </header>
+
+  <nav>
+    <a href="#tentang">Profil</a>
+    <a href="#data-diri">Identitas</a>
+    <a href="#tech-stack">Keahlian</a>
+    <a href="#proyek">Proyek Terbaru</a>
+  </nav>
+
+  <section id="tentang">
+    <h2><i class="fa-solid fa-user-astronaut"></i> Tentang Saya</h2>
+    <p style="font-size: 0.85rem; line-height: 1.6; margin: 0;">
+        Saya adalah seorang pengembang perangkat lunak yang berfokus pada arsitektur sistem web modern. Memiliki spesialisasi dalam menjembatani logika backend yang adaptif dan aman dengan rekayasa antarmuka pengguna yang responsif serta fungsional.
+    </p>
+  </section>
+
+  <section id="data-diri">
+    <h2><i class="fa-solid fa-address-card"></i> Data Diri</h2>
+    <ul class="data-list">
+      <li><span>Nama Lengkap</span> <span>Rizki Sefti Wandika</span></li>
+      <li><span>Bidang Keahlian</span> <span>Full-Stack Web Development</span></li>
+      <li><span>Lokasi Basis</span> <span>Kisaran, North Sumatra</span></li>
+      <li><span>Fokus Sistem</span> <span>Multi-role & Relational Architecture</span></li>
+    </ul>
+  </section>
+
+  <section id="tech-stack">
+    <h2><i class="fa-solid fa-layer-group"></i> Tech Stack Utama</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px;">
+        <span style="background: var(--accent-glow); color: var(--accent-color); font-size: 0.75rem; padding: 6px 12px; border-radius: 10px; font-weight: 600;"><i class="fa-brands fa-laravel"></i> Laravel Framework</span>
+        <span style="background: var(--card-color); border: 1px solid var(--card-border); font-size: 0.75rem; padding: 6px 12px; border-radius: 10px; font-weight: 600;"><i class="fa-brands fa-php"></i> PHP Native</span>
+        <span style="background: var(--card-color); border: 1px solid var(--card-border); font-size: 0.75rem; padding: 6px 12px; border-radius: 10px; font-weight: 600;"><i class="fa-brands fa-js"></i> JavaScript</span>
+        <span style="background: var(--card-color); border: 1px solid var(--card-border); font-size: 0.75rem; padding: 6px 12px; border-radius: 10px; font-weight: 600;"><i class="fa-solid fa-database"></i> MySQL Relational</span>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <h2><i class="fa-solid fa-folder-open"></i> Proyek Pilihan</h2>
+    
+    <div class="project-item">
+        <div class="project-icon"><i class="fa-solid fa-calendar-alt"></i></div>
+        <div class="project-info">
+            <h3>Sistem Manajemen Jadwal Guru</h3>
+            <p>Aplikasi web pemetaan jadwal mengajar otomatis bebas bentrok terintegrasi relasional di SMPN 2 Silau Laut.</p>
+        </div>
+    </div>
+
+    <div class="project-item">
+        <div class="project-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+        <div class="project-info">
+            <h3>Sistem Input Nilai Multi-Role</h3>
+            <p>Aplikasi pengolahan data nilai berbasis hak akses berlapis untuk admin, guru, dan murid secara real-time.</p>
+        </div>
+    </div>
+  </section>
+
+  <!-- Hubungi via WhatsApp Nyata -->
+  <a href="https://wa.me/6283863741718" target="_blank" class="fab-contact">
+      <i class="fa-brands fa-whatsapp text-lg"></i> Mulai Diskusi Proyek
+  </a>
+
+  <footer>
+    &copy; 2026 Rizki Sefti Wandika. All rights reserved.
+  </footer>
+
+  <script>
+    function toggleMode() {
+      const body = document.body;
+      const themeBtn = document.getElementById('themeBtn');
+      
+      body.classList.toggle('light-theme');
+      
+      if (body.classList.contains('light-theme')) {
+          themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+          themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+    }
+  </script>
+
+</body>
+</html>
